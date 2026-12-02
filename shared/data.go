@@ -39,3 +39,9 @@ func ReadData(path string) []string {
 		return result
 	})
 }
+
+func ReadDataAsString(path string) string {
+	return ReadDataWithFunc(path, func(d string) string {
+		return d
+	})
+}
