@@ -3,6 +3,7 @@ package main
 import (
 	"alekohs/aoc26/day1"
 	"alekohs/aoc26/day2"
+	"alekohs/aoc26/day3"
 	"fmt"
 	"os"
 )
@@ -12,6 +13,7 @@ type Command struct {}
 var commands = map[string]func() {
 	"day1": day1.Run,
 	"day2": day2.Run,
+	"day3": day3.Run,
 }
 
 func main() {
