@@ -1,0 +1,48 @@
+package day4
+
+import (
+	"testing"
+)
+
+func TestPart1(t *testing.T) {
+	expected := 16
+	data := []string{
+		"rgbrgbrgbr",
+		"?rv",
+		"o??v???y",
+		"??bg?v??",
+		"??b?????",
+		"???",
+	}
+
+	result := part1(data)
+
+	if result != expected {
+		t.Fatalf("part1() = %v, want %v", result, expected)
+	}
+}
+
+func TestPart2(t *testing.T) {
+	expected := 16
+	data := []string{
+		"rro??",
+		"?g",
+		"?g???",
+		"??r?????",
+		"??g?",
+		"??",
+		"yy?v?o",
+		"???v",
+		"b?g??",
+		"?y??v?or",
+		"????r?o",
+		"??",
+		"?????",
+		"?r??v?r",
+	}
+	result := part2(data)
+
+	if result < expected {
+		t.Fatalf("part2() = %v, want %v", result, expected)
+	}
+}
