@@ -5,7 +5,7 @@ import (
 	"alekohs/aoc26/day2"
 	"alekohs/aoc26/day3"
 	"alekohs/aoc26/day4"
-	// "alekohs/aoc26/day5"
+	"alekohs/aoc26/day5"
 	// "alekohs/aoc26/day6"
 	// "alekohs/aoc26/day7"
 	// "alekohs/aoc26/day8"
@@ -24,7 +24,7 @@ var commands = map[string]func() {
 	"day2": day2.Run,
 	"day3": day3.Run,
 	"day4": day4.Run,
-	// "day5": day5.Run,
+	"day5": day5.Run,
 	// "day6": day6.Run,
 	// "day7": day7.Run,
 	// "day8": day8.Run,
