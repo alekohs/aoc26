@@ -25,7 +25,7 @@ func part1(clicks []string) int {
 		for i := range clicks {
 			for j := range clicks {
 				cc := []string{clicks[x], clicks[i], clicks[j]}
-				d := calc(cc)
+				d := calc(cc, nil)
 
 				if mapped[d] != nil {
 					continue
@@ -42,29 +42,38 @@ func part1(clicks []string) int {
 
 func part2(clicks []string) int {
 	result := 0
-	mapped := map[int]([]string){}
+	found := map[int]bool{0: true}
+	todo := []int{0}
 
-	for x := range clicks {
-		for i := range clicks {
-			for j := range clicks {
-				cc := []string{clicks[x], clicks[i], clicks[j]}
-				d := calc(cc)
+	for len(todo) > 0 {
+		x := todo[0]
 
-				if mapped[d] != nil {
-					continue
-				}
+		for _, click := range clicks {
+			cc := []string{click}
+			d := calc(cc, &x)
 
-				mapped[d] = cc
-				result += d
+			_, exists := found[d]
+			if exists {
+				continue
 			}
+
+			result += d
+			found[d] = true
+			todo = append(todo, d)
 		}
+		todo = todo[1:]
 	}
 
 	return result
 }
 
-func calc(clicks []string) int {
+func calc(clicks []string, startValue *int) int {
 	result := 0
+
+	if startValue != nil {
+		result = *startValue
+	}
+
 	replacer := strings.NewReplacer("[", "", "]", "")
 	for _, c := range clicks {
 		val := replacer.Replace(c)
@@ -80,7 +89,7 @@ func calc(clicks []string) int {
 				continue
 			}
 
-			result = y
+			result = validate(y, result)
 		}
 
 		if val == "bksp" {
@@ -100,7 +109,7 @@ func calc(clicks []string) int {
 					continue
 				}
 
-				result = y
+				result = validate(y, result)
 			}
 
 		}
@@ -124,7 +133,7 @@ func calc(clicks []string) int {
 					continue
 				}
 
-				result = x
+				result = validate(x, result)
 			}
 			continue
 		}
@@ -140,9 +149,9 @@ func calc(clicks []string) int {
 
 			switch op {
 			case '*':
-				result *= x
+				result = validate(result*x, result)
 			case '/':
-				result /= x
+				result = validate(result/x, result)
 			}
 
 			continue
@@ -161,10 +170,18 @@ func calc(clicks []string) int {
 				continue
 			}
 
-			result = x
+			result = validate(x, result)
 		}
 
 	}
 
 	return result
+}
+
+func validate(new int, org int) int {
+	if len(strconv.Itoa(new)) > 4 {
+		return org
+	}
+
+	return new
 }
